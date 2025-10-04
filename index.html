@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,371 +61,14 @@
     
     <!-- AOS CSS For animation -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <!-- external CSS -->
+    <link rel="stylesheet" href="/css/style.css">
     
     <!-- Tailwindcss -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/480f3f5b27.js" crossorigin="anonymous"></script>
-    
-    <!-- Custom Styles -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
-        :root {
-            --theme-red: #e63946;
-            --theme-blue: #1d3557;
-            --theme-light: #f1faee;
-            --theme-teal: #ff8801;
-            --theme-dark: #457b9d;
-        }
 
-        .faq-question {
-            padding: 15px 0;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-        
-        .faq-question:hover {
-            color: var(--theme-red);
-        }
-        
-        .faq-arrow {
-            transition: transform 0.3s ease;
-            font-size: 1.1rem;
-            color: var(--theme-blue);
-        }
-        
-        .faq-item.active .faq-arrow {
-            transform: rotate(180deg);
-            color: var(--theme-red);
-        }
-        
-        .faq-answer {
-            padding: 0 0 15px;
-            display: none;
-            animation: fadeIn 0.3s ease forwards;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .faq-item.active .faq-answer {
-            display: block;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-        
-        h2 {
-            text-align: center;
-            color: var(--theme-blue);
-            margin-bottom: 30px;
-            font-size: 2rem;
-        }
-        
-        /* Enhanced Table Styles */
-        .table-container {
-            margin: 30px 0;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-        
-        .curriculum-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            table-layout: fixed; /* Prevent table from expanding */
-        }
-        
-        .curriculum-table th {
-            background: var(--theme-blue);
-            color: white;
-            padding: 15px 10px;
-            text-align: left;
-            font-weight: 600;
-            position: sticky;
-            top: 0;
-        }
-        
-        .curriculum-table td {
-            padding: 15px 10px;
-            border-bottom: 1px solid #e2e8f0;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-        
-        /* Fixed column widths to prevent expansion */
-        .curriculum-table th:nth-child(1),
-        .curriculum-table td:nth-child(1) {
-            width: 35%;
-        }
-        
-        .curriculum-table th:nth-child(2),
-        .curriculum-table td:nth-child(2) {
-            width: 12%;
-            text-align: center;
-        }
-        
-        .curriculum-table th:nth-child(3),
-        .curriculum-table td:nth-child(3) {
-            width: 10%;
-            text-align: center;
-        }
-        
-        .curriculum-table th:nth-child(4),
-        .curriculum-table td:nth-child(4) {
-            width: 10%;
-            text-align: center;
-        }
-        
-        .curriculum-table th:nth-child(5),
-        .curriculum-table td:nth-child(5) {
-            width: 10%;
-            text-align: center;
-        }
-        
-        .curriculum-table th:nth-child(6),
-        .curriculum-table td:nth-child(6) {
-            width: 23%;
-        }
-        
-        .curriculum-table tbody tr {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .curriculum-table tbody tr:hover {
-            background-color: #f8fafc;
-            transform: translateX(0); /* Removed horizontal translation */
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        
-        .curriculum-table tbody tr.expanded {
-            background-color: #f0f9ff;
-        }
-        
-        .curriculum-table tfoot {
-            background-color: #f1f5f9;
-            font-weight: 600;
-        }
-        
-        .curriculum-table tfoot td {
-            border-bottom: none;
-            text-align: center;
-        }
-        
-        .curriculum-table tfoot td:first-child {
-            text-align: left;
-        }
-        
-        .module-details {
-            display: none;
-            background-color: #f8fafc;
-            border-left: 4px solid var(--theme-red);
-        }
-        
-        .module-details.active {
-            display: table-row;
-        }
-        
-        .module-details td {
-            padding: 20px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        
-        .module-details-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .detail-item {
-            margin-bottom: 10px;
-            padding: 10px;
-            background: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        
-        .detail-label {
-            font-weight: 600;
-            color: var(--theme-blue);
-            display: block;
-            margin-bottom: 5px;
-        }
-        
-        .toggle-icon {
-            display: inline-block;
-            margin-right: 10px;
-            transition: transform 0.3s ease;
-            font-size: 0.8rem;
-        }
-        
-        .expanded .toggle-icon {
-            transform: rotate(90deg);
-        }
-        
-        /* Stats Section */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 40px 0;
-        }
-        
-        .stat-card {
-            background-color: rgb(255, 240, 208) !important;
-            border-radius: 10px;
-            padding: 25px 20px;
-            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--theme-red);
-            margin: 10px 0;
-        }
-        
-        .stat-label {
-            color: #64748b;
-            font-size: 1rem;
-        }
-
-        .enroll-button{
-            background: var(--theme-red);
-            border: 1px solid var(--theme-red);
-            transition: all 0.3s ease;
-        }
-
-        .enroll-button:hover {
-            background: rgb(194, 0, 0);
-        }
-
-        .enroll-button, .wp-button{
-            width: 300px;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            
-            .table-container {
-                overflow-x: auto;
-            }
-            
-            .curriculum-table {
-                table-layout: auto;
-                min-width: 700px;
-            }
-            
-            .curriculum-table th, 
-            .curriculum-table td {
-                padding: 10px 8px;
-                font-size: 0.9rem;
-            }
-            
-            .stat-number {
-                font-size: 2rem;
-            }
-            
-            h2 {
-                font-size: 1.5rem;
-            }
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, var(--theme-blue) 0%, var(--theme-dark) 100%);
-        }
-        
-        .course-highlight {
-            background: linear-gradient(135deg, #cc2900 0%, #d45d01 100%);
-        }
-        
-        .module-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-left: 4px solid var(--theme-red);
-        }
-        
-        .module-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        .stat-card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .cta-button {
-            border: 1px solid white;
-            transition: all 0.3s ease;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-2px);
-            background: white;
-            color: var(--theme-red);
-        }
-        
-        .benefit-icon {
-            background: var(--theme-teal);
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-        }
-        
-        .testimonial-card {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            margin: 10px;
-        }
-        
-        .floating-whatsapp {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-    </style>
 </head>
 
 <body>
@@ -550,12 +194,12 @@
                         
                         <div class="flex flex-col sm:flex-row gap-4 mt-6">
                             <a href="https://www.aptech-bd.com/course-enrollment-form?course=2&course_id=15" class="enroll-button font-semibold py-3 px-8 rounded-lg text-center text-lg">Enroll Now</a>
-                            <a href="#course-details" class="bg-transparent border-2 border-white text-white font-semibold py-3 px-8 rounded-lg text-center text-lg hover:bg-white hover:text-theme-blue transition">Learn More</a>
+                            <a href="#course-details" class="learn-more-button bg-transparent border-2 border-white text-white font-semibold py-3 px-8 rounded-lg text-center text-lg hover:bg-white hover:text-black transition">Learn More</a>
                         </div>
                     </div>
                     
                     <div class="relative">
-                        <img src="https://www.stemrobo.com/wp-content/uploads/2024/04/blog-26.jpg" alt="AI and Machine Learning" class="rounded-lg shadow-2xl">
+                        <img src="/img/blog-26.jpg" alt="AI and Machine Learning" class="rounded-lg shadow-2xl">
                         <div class="absolute -bottom-4 -right-4 bg-white text-theme-blue p-4 rounded-lg shadow-lg">
                             <div class="text-2xl font-bold text-orange-600"><i class="fas fa-clock mr-1"></i>320+</div>
                             <div class="text-sm text-orange-600">Instructional Hours</div>
@@ -572,49 +216,52 @@
                 
                 <div class="grid md:grid-cols-3 gap-8">
                     <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-laptop-code text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Hands-On Learning</h3>
-                        <p class="text-gray-600">170+ hours of practical lab sessions with real-world projects and case studies.</p>
-                    </div>
-                    <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-laptop-code text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Hands-On Learning</h3>
-                        <p class="text-gray-600">170+ hours of practical lab sessions with real-world projects and case studies.</p>
-                    </div>
-                    <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-laptop-code text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Hands-On Learning</h3>
-                        <p class="text-gray-600">170+ hours of practical lab sessions with real-world projects and case studies.</p>
-                    </div>
-                    <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-laptop-code text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Hands-On Learning</h3>
-                        <p class="text-gray-600">170+ hours of practical lab sessions with real-world projects and case studies.</p>
-                    </div>
-                    
-                    <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-user-tie text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Industry Experts</h3>
-                        <p class="text-gray-600">Learn from experienced professionals with years of industry experience.</p>
-                    </div>
-                    
-                    <div class="text-center p-6">
-                        <div class="benefit-icon">
-                            <i class="fas fa-briefcase text-2xl text-white"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-2">Career Support</h3>
-                        <p class="text-gray-600">Placement assistance and career guidance to help you land your dream job.</p>
-                    </div>
+    <div class="benefit-icon">
+        <i class="fas fa-laptop-code text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Hands-On Learning</h3>
+    <p class="text-gray-600">170+ hours of practical lab sessions with real-world projects and case studies.</p>
+</div>
+
+<div class="text-center p-6">
+    <div class="benefit-icon">
+        <i class="fas fa-user-tie text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Industry Experts</h3>
+    <p class="text-gray-600">Learn from experienced professionals with years of industry experience.</p>
+</div>
+
+<div class="text-center p-6">
+    <div class="benefit-icon">
+        <i class="fas fa-briefcase text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Career Support</h3>
+    <p class="text-gray-600">Placement assistance and career guidance to help you land your dream job.</p>
+</div>
+
+<div class="text-center p-6">
+    <div class="benefit-icon">
+        <i class="fas fa-award text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Globally Recognized Certificate</h3>
+    <p class="text-gray-600">Earn a certification that is valued by employers worldwide.</p>
+</div>
+
+<div class="text-center p-6">
+    <div class="benefit-icon">
+        <i class="fas fa-handshake text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Job Placement Support</h3>
+    <p class="text-gray-600">Benefit from our strong industry links and dedicated team to secure employment after course completion.</p>
+</div>
+
+<div class="text-center p-6">
+    <div class="benefit-icon">
+        <i class="fas fa-globe-americas text-2xl text-white"></i>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">International Recruitment</h3>
+    <p class="text-gray-600">Access opportunities with international companies seeking skilled IT professionals.</p>
+</div>
                 </div>
             </div>
         </section>
@@ -982,14 +629,19 @@
                         </ul>
                     </div>
                     
-                    <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
-                        <h3 class="text-xl font-semibold mb-4 text-theme-blue">Industry Recognition</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-lg grid sm:grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4 text-theme-blue">Industry Recognition</h3>
                         <div class="bg-theme-red text-white p-4 rounded-lg mb-4">
-                            <h4 class="font-semibold">Smart Professional - Artificial Intelligence and Machine Learning</h4>
                             <p class="text-sm mt-2">This industry-recognized certification validates your expertise in AI and ML technologies, making you stand out to employers.</p>
                         </div>
                         <p class="text-gray-600">Our certificate is designed to demonstrate your practical skills and theoretical knowledge, giving you a competitive edge in the job market.</p>
-                    </div>
+                    
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <img class="m-3" src="/img/Aptech-Certificate.png" alt="">
+                        </div>
+                        </div>
                 </div>
             </div>
         </section>
@@ -1204,106 +856,6 @@
     <script src="https://www.aptech-bd.com/website_backend/website/js/alpinejs-cdn.min.js"></script>
     <script src="https://www.aptech-bd.com/website_backend/backend/js/toastr.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-    <script>
-        // FAQ toggle functionality with arrow animation
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', () => {
-                const item = question.parentElement;
-                const arrow = question.querySelector('.faq-arrow');
-                
-                // Toggle the active class on the FAQ item
-                item.classList.toggle('active');
-                
-                // Close other FAQ items if needed (optional)
-                // document.querySelectorAll('.faq-item').forEach(otherItem => {
-                //      if (otherItem !== item && otherItem.classList.contains('active')) {
-                //          otherItem.classList.remove('active');
-                //      }
-                // });
-            });
-        });
-
-        // Mobile menu toggle
-        function toggleMenu() {
-            const menu = document.getElementById('navMenu');
-            const openIcon = document.getElementById('openIcon');
-            const closeIcon = document.getElementById('closeIcon');
-            
-            if (menu.classList.contains('hidden')) {
-                menu.classList.remove('hidden');
-                openIcon.style.display = 'none';
-                closeIcon.style.display = 'block';
-            } else {
-                menu.classList.add('hidden');
-                openIcon.style.display = 'block';
-                closeIcon.style.display = 'none';
-            }
-        }
-
-        // Initialize AOS
-        AOS.init({
-            duration: 1000,
-            easing: 'ease-in-out',
-            once: false,
-        });
-
-        window.addEventListener('load', () => {
-            AOS.refresh();
-        });
-
-        // Animated counting function
-        function animateCounter(elementId, targetValue, duration = 2000) {
-            const element = document.getElementById(elementId);
-            const startValue = 0;
-            const increment = targetValue / (duration / 16); // 60fps
-            
-            let currentValue = startValue;
-            const timer = setInterval(() => {
-                currentValue += increment;
-                if (currentValue >= targetValue) {
-                    currentValue = targetValue;
-                    clearInterval(timer);
-                }
-                element.textContent = Math.floor(currentValue);
-            }, 16);
-        }
-        
-        // Initialize counters when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Start counting animations
-            animateCounter('stat-hours', 320);
-            animateCounter('stat-modules', 9);
-            animateCounter('stat-lab', 170);
-            animateCounter('stat-project', 1);
-            
-            // Add click event listeners to table rows
-            const moduleRows = document.querySelectorAll('.curriculum-table tbody tr[data-module]');
-            
-            moduleRows.forEach(row => {
-                row.addEventListener('click', function() {
-                    const moduleId = this.getAttribute('data-module');
-                    const detailsRow = document.getElementById(`module-details-${moduleId}`);
-                    
-                    // Toggle the expanded class on the main row
-                    this.classList.toggle('expanded');
-                    
-                    // Toggle the active class on the details row
-                    detailsRow.classList.toggle('active');
-                    
-                    // Close other expanded rows
-                    moduleRows.forEach(otherRow => {
-                        if (otherRow !== this && otherRow.classList.contains('expanded')) {
-                            const otherModuleId = otherRow.getAttribute('data-module');
-                            const otherDetailsRow = document.getElementById(`module-details-${otherModuleId}`);
-                            
-                            otherRow.classList.remove('expanded');
-                            otherDetailsRow.classList.remove('active');
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+    <script src="/js/script.js"></script>
 </body>
 </html>
